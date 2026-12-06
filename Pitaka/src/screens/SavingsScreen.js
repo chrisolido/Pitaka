@@ -1,11 +1,13 @@
 import React, { useState, useCallback } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
-  TextInput, TouchableOpacity, Alert
+  TextInput, TouchableOpacity, Alert, Keyboard,
+  TouchableWithoutFeedback
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getSavingsGoal, saveSavingsGoal, getTransactions } from '../storage/storage';
 import { COLORS } from '../constants/categories';
+import KeyboardDismissBar, { INPUT_ACCESSORY_ID } from '../components/KeyboardDismiss';
 
 const formatPeso = (amount) => {
   return '₱' + Number(amount || 0).toLocaleString('en-PH', {
@@ -100,12 +102,16 @@ export default function SavingsScreen() {
             placeholder="0.00"
             value={goalAmount}
             onChangeText={setGoalAmount}
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
+            returnKeyType="done"
+            onSubmitEditing={Keyboard.dismiss}
           />
         </View>
         <TouchableOpacity style={styles.button} onPress={handleSaveGoal}>
           <Text style={styles.buttonText}>Set Goal</Text>
         </TouchableOpacity>
       </View>
+      <KeyboardDismissBar />
 
       {/* Info */}
       <View style={styles.infoCard}>

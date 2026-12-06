@@ -2,11 +2,12 @@ import React, { useState, useCallback } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
   TouchableOpacity, Modal, TextInput,
-  Alert, KeyboardAvoidingView, Platform
+  Alert, KeyboardAvoidingView, Platform, Keyboard
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getTransactions, saveTransaction, deleteTransaction } from '../storage/storage';
 import { COLORS, EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../constants/categories';
+import KeyboardDismissBar, { INPUT_ACCESSORY_ID } from '../components/KeyboardDismiss';
 
 const formatPeso = (amount) => {
   return '₱' + Number(amount || 0).toLocaleString('en-PH', {
@@ -139,6 +140,11 @@ export default function TransactionsScreen() {
           style={styles.modalOverlay}
         >
           <View style={styles.modalContent}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{ paddingBottom: 20 }}
+            >
             <Text style={styles.modalTitle}>Add Transaction</Text>
 
             {/* Type Toggle */}
@@ -169,6 +175,8 @@ export default function TransactionsScreen() {
               keyboardType="decimal-pad"
               value={amount}
               onChangeText={setAmount}
+              returnKeyType="next"
+              inputAccessoryViewID={INPUT_ACCESSORY_ID}
             />
 
             {/* Description Input */}
@@ -178,6 +186,8 @@ export default function TransactionsScreen() {
               placeholder="e.g. Grocery, Paycheck"
               value={description}
               onChangeText={setDescription}
+              returnKeyType="next"
+              inputAccessoryViewID={INPUT_ACCESSORY_ID}
             />
 
             {/* Date Input */}
@@ -187,23 +197,26 @@ export default function TransactionsScreen() {
               placeholder="2024-12-01"
               value={date}
               onChangeText={setDate}
+              returnKeyType="done"
+              inputAccessoryViewID={INPUT_ACCESSORY_ID}
+              onSubmitEditing={() => Keyboard.dismiss()}
             />
 
             {/* Category Picker */}
             <Text style={styles.inputLabel}>Category</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
+            <View style={styles.categoryGrid}>
               {categories.map((cat) => (
                 <TouchableOpacity
                   key={cat}
                   style={[styles.categoryChip, category === cat && styles.categoryChipActive]}
-                  onPress={() => setCategory(cat)}
+                  onPress={() => { setCategory(cat); Keyboard.dismiss(); }}
                 >
                   <Text style={[styles.categoryChipText, category === cat && styles.categoryChipTextActive]}>
                     {cat}
                   </Text>
                 </TouchableOpacity>
               ))}
-            </ScrollView>
+            </View>
 
             {/* Action Buttons */}
             <View style={styles.modalButtons}>
@@ -217,8 +230,11 @@ export default function TransactionsScreen() {
                 <Text style={styles.saveButtonText}>Save</Text>
               </TouchableOpacity>
             </View>
+
+            </ScrollView>
           </View>
         </KeyboardAvoidingView>
+        <KeyboardDismissBar />
       </Modal>
     </View>
   );
@@ -273,7 +289,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 24,
-    maxHeight: '90%',
+    maxHeight: '95%',
   },
   modalTitle: {
     fontSize: 20,
@@ -302,6 +318,12 @@ const styles = StyleSheet.create({
     padding: 12,
     fontSize: 15,
     color: COLORS.text,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
   },
   categoryScroll: { marginVertical: 8 },
   categoryChip: {

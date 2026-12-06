@@ -5,13 +5,14 @@ import { Text } from 'react-native';
 
 import DashboardScreen from './src/screens/DashboardScreen';
 import TransactionsScreen from './src/screens/TransactionsScreen';
+import ReceiptScannerScreen from './src/screens/ReceiptScannerScreen';
 import BudgetScreen from './src/screens/BudgetScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
 import SavingsScreen from './src/screens/SavingsScreen';
 import { COLORS } from './src/constants/categories';
 
 const Tab = createBottomTabNavigator();
 
-// Simple emoji icons for the tab bar
 const tabIcon = (emoji) => ({ focused }) => (
   <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.5 }}>{emoji}</Text>
 );
@@ -21,7 +22,7 @@ export default function App() {
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={{
-          headerShown: false, // We build our own headers in each screen
+          headerShown: false,
           tabBarActiveTintColor: COLORS.accent,
           tabBarInactiveTintColor: COLORS.subtext,
           tabBarStyle: {
@@ -29,12 +30,9 @@ export default function App() {
             borderTopColor: '#ebedef',
             paddingBottom: 8,
             paddingTop: 4,
-            height: 60,
+            height: 64,
           },
-          tabBarLabelStyle: {
-            fontSize: 11,
-            fontWeight: '600',
-          },
+          tabBarLabelStyle: { fontSize: 10, fontWeight: '600' },
         }}
       >
         <Tab.Screen
@@ -46,6 +44,16 @@ export default function App() {
           name="Transactions"
           component={TransactionsScreen}
           options={{ tabBarIcon: tabIcon('💳') }}
+        />
+        <Tab.Screen
+          name="Scanner"
+          component={ReceiptScannerScreen}
+          options={{ tabBarIcon: tabIcon('📷'), tabBarLabel: 'Scan' }}
+        />
+        <Tab.Screen
+          name="History"
+          component={HistoryScreen}
+          options={{ tabBarIcon: tabIcon('📅') }}
         />
         <Tab.Screen
           name="Budget"

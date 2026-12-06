@@ -1,5 +1,5 @@
 // These are all the budget categories available in the app
-// Expense categories — money going OUT
+// Default expense categories — user can add/delete in the Budget screen
 export const EXPENSE_CATEGORIES = [
   'Food',
   'Home',
