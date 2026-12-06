@@ -5,7 +5,6 @@ import { Text } from 'react-native';
 
 import DashboardScreen from './src/screens/DashboardScreen';
 import TransactionsScreen from './src/screens/TransactionsScreen';
-import ReceiptScannerScreen from './src/screens/ReceiptScannerScreen';
 import BudgetScreen from './src/screens/BudgetScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import SavingsScreen from './src/screens/SavingsScreen';
@@ -44,11 +43,6 @@ export default function App() {
           name="Transactions"
           component={TransactionsScreen}
           options={{ tabBarIcon: tabIcon('💳') }}
-        />
-        <Tab.Screen
-          name="Scanner"
-          component={ReceiptScannerScreen}
-          options={{ tabBarIcon: tabIcon('📷'), tabBarLabel: 'Scan' }}
         />
         <Tab.Screen
           name="History"
