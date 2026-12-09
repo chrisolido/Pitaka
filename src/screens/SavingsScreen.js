@@ -1,11 +1,13 @@
 import React, { useState, useCallback } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
-  TextInput, TouchableOpacity, Alert
+  TextInput, TouchableOpacity, Alert, Linking
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getSavingsGoal, saveSavingsGoal, getTransactions } from '../storage/storage';
 import { COLORS } from '../constants/categories';
+
+const PRIVACY_URL = 'https://chrisolido.github.io/pitaka-website/privacy.html';
 
 const formatPeso = (amount) => {
   return '₱' + Number(amount || 0).toLocaleString('en-PH', {
@@ -116,11 +118,17 @@ export default function SavingsScreen() {
           savings total here. Set a goal above and watch your progress grow!
         </Text>
       </View>
+
+      <TouchableOpacity onPress={() => Linking.openURL(PRIVACY_URL)} style={styles.privacyLink}>
+        <Text style={styles.privacyLinkText}>Privacy Policy</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  privacyLink: { alignItems: 'center', padding: 16, marginBottom: 16 },
+  privacyLinkText: { color: COLORS.subtext, fontSize: 13, textDecorationLine: 'underline' },
   container: { flex: 1, backgroundColor: COLORS.background },
   header: {
     backgroundColor: COLORS.primary,

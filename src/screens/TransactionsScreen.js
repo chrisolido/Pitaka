@@ -56,6 +56,10 @@ export default function TransactionsScreen() {
       Alert.alert('Missing Category', 'Please select a category.');
       return;
     }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date).getTime())) {
+      Alert.alert('Invalid Date', 'Please enter the date as YYYY-MM-DD, for example 2026-01-31.');
+      return;
+    }
 
     await saveTransaction({ type, amount: parseFloat(amount), description, category, date });
     setModalVisible(false);
