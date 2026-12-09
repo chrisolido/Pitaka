@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "715791631009",
+    "project_id": "pitaka-5c852",
+    "storage_bucket": "pitaka-5c852.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:715791631009:android:183e1dfee62d007bdf26e0",
+        "android_client_info": {
+          "package_name": "com.chrisolido.pitaka"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "715791631009-cam7e4s5jdvrkqr04ns8uhtm2eu50ura.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuQR_FW7JdjzaDgbNMJ--Up_6AxuH6Cc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "715791631009-cam7e4s5jdvrkqr04ns8uhtm2eu50ura.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "715791631009-djkk4dtd4gv68vap7qi8o9ijm10tl9rh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.chrisolido.pitaka"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

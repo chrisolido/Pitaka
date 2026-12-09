@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>715791631009-djkk4dtd4gv68vap7qi8o9ijm10tl9rh.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.715791631009-djkk4dtd4gv68vap7qi8o9ijm10tl9rh</string>
+	<key>API_KEY</key>
+	<string>AIzaSyC9YGRbBXfjYJebbyNI4RRxa2di0XoxCd8</string>
+	<key>GCM_SENDER_ID</key>
+	<string>715791631009</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.chrisolido.pitaka</string>
+	<key>PROJECT_ID</key>
+	<string>pitaka-5c852</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pitaka-5c852.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:715791631009:ios:6202930d292d8b82df26e0</string>
+</dict>
+</plist>
